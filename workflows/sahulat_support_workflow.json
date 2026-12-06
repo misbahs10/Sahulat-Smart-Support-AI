@@ -3,6 +3,7 @@
   "nodes": [
     {
       "parameters": {
+        "public": true,
         "options": {}
       },
       "type": "@n8n/n8n-nodes-langchain.chatTrigger",
@@ -52,21 +53,6 @@
     },
     {
       "parameters": {
-        "toolDescription": "Look up a customer's Sahulat booking using its booking ID.",
-        "url": "={{ 'http://host.docker.internal:8002/bookings/' + $fromAI('booking_id', 'Customer booking ID, for example B000001', 'string') }}",
-        "options": {}
-      },
-      "type": "n8n-nodes-base.httpRequestTool",
-      "typeVersion": 4.5,
-      "position": [
-        528,
-        192
-      ],
-      "id": "3a7f4f7f-72c3-4fc8-a23c-40bb3b048df2",
-      "name": "Booking Loop"
-    },
-    {
-      "parameters": {
         "toolDescription": "Create a support ticket in the Sahulat support database when a customer reports an unresolved issue or requests human support. Collect the customer ID if available, booking ID if relevant, issue description and preferred language. Only create a ticket when the customer has confirmed they want to submit a support request. Return the actual generated ticket ID and status.",
         "method": "POST",
         "url": "http://host.docker.internal:8002/tickets",
@@ -86,7 +72,7 @@
     },
     {
       "parameters": {
-        "toolDescription": "Search the official Sahulat FAQ policy file to answer customer questions about refunds, payments, cancellations, pricing and safety.",
+        "toolDescription": "Search the provided Sahulat FAQ policy dataset to answer customer questions about refunds, payments, cancellations, pricing and safety. Always use the retrieved information and never invent policy details.",
         "url": "http://host.docker.internal:8002/faq/search",
         "sendQuery": true,
         "queryParameters": {
@@ -120,6 +106,21 @@
       ],
       "id": "197a758a-8e5b-46fa-acc2-bebad07c702f",
       "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Look up a customer's Sahulat booking using its booking ID.",
+        "url": "={{ 'http://host.docker.internal:8002/bookings/' + $fromAI('booking_id', 'Customer booking ID, for example B000001', 'string') }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.5,
+      "position": [
+        528,
+        192
+      ],
+      "id": "3a7f4f7f-72c3-4fc8-a23c-40bb3b048df2",
+      "name": "Booking Lookup"
     }
   ],
   "pinData": {},
@@ -141,17 +142,6 @@
           {
             "node": "AI Agent",
             "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Booking Loop": {
-      "ai_tool": [
-        [
-          {
-            "node": "AI Agent",
-            "type": "ai_tool",
             "index": 0
           }
         ]
@@ -189,15 +179,28 @@
           }
         ]
       ]
+    },
+    "Booking Lookup": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
-  "active": false,
+  "active": true,
   "settings": {
     "executionOrder": "v1",
     "binaryMode": "separate",
-    "availableInMCP": true
+    "availableInMCP": true,
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner"
   },
-  "versionId": "eb8fbdf6-3e23-4e7c-97b1-ee0f1929684e",
+  "versionId": "306c1c35-2686-4a4f-9c2e-ac3f8fd17d14",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "ecccc98e74f9ff10de79b9951bb1e78f2d3a8bc0ae7b267d421de26c03d04615"
