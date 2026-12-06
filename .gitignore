@@ -1,0 +1,12 @@
+Set-Content .gitignore @(
+"venv/"
+"__pycache__/"
+"*.pyc"
+".mypy_cache/"
+".env"
+".env.*"
+"!.env.example"
+"tickets.db"
+"*.sqlite"
+"*.sqlite3"
+)

@@ -1,0 +1,9 @@
+services:
+  sahulat-backend:
+    build: .
+    container_name: sahulat-backend
+    ports:
+      - '8002:8000'
+    volumes:
+      - ./tickets.db:/app/tickets.db
+    restart: unless-stopped
